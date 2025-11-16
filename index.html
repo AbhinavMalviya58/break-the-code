@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DSA Master — Track & Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>DSA Master — Track & Practice</h1>
+    <div style="margin-left:12px;opacity:.95">Topic-wise 400+ interview-grade questions • Save progress locally • Export / Import</div>
+    <div class="header-actions"><button class="btn ghost" id="themeToggle">Dark Mode</button></div>
+  </header>
+
+  <div class="container">
+    <div class="panel mobile-only">
+      <select id="topicDropdown" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border)"></select>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="topbar">
+          <input id="filterSearch" placeholder="Search questions or keywords" style="flex:1;padding:8px;border-radius:8px;border:1px solid var(--border)" />
+          <select id="filterStatus" style="padding:8px;border-radius:8px;border:1px solid var(--border)">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+
+        <h3 style="margin-top:12px;margin-bottom:6px">Topics</h3>
+        <div class="topics" id="topicsList"></div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn primary" id="exportBtn">Export JSON</button>
+          <button class="btn ghost" id="importBtn">Import JSON</button>
+          <input type="file" id="fileInput" style="display:none" accept="application/json" />
+        </div>
+
+        <div style="margin-top:12px" class="summary panel">
+          <div style="min-width:120px">Progress</div>
+          <div class="progress"><i id="progressBar" style="width:0%"></i></div>
+          <div id="progressText" style="min-width:80px;text-align:right">0/0</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 id="topicTitle">Select a topic</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="difficultyFilter">
+              <option value="all">Any difficulty</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+            <button class="btn ghost" id="markAllDone">Mark topic done</button>
+          </div>
+        </div>
+
+        <div class="list" id="questionList"></div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <button class="btn primary" id="startDaily">Start Daily Set (4 problems)</button>
+          <button class="btn ghost" id="randomQ">Random question</button>
+          <div style="margin-left:auto;color:var(--muted);font-size:13px">Local progress saved in browser</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px" class="panel">
+      <h3>How to use</h3>
+      <ol>
+        <li>Select a topic from left. Questions appear on right.</li>
+        <li>Click a question to open detail and mark status (Pending / In Progress / Done).</li>
+        <li>Use Search/Filters to find patterns. Use daily set to practice 4 problems.</li>
+        <li>Export your progress to JSON and import back to continue on another device.</li>
+      </ol>
+    </div>
+  </div>
+
+  <button id="fabDaily" class="fab mobile-only">Daily Practice</button>
+
+  <footer>Made for your DSA God-mode journey — track, practice, repeat. 🔥</footer>
+
+  <div id="viewer" class="viewer" hidden>
+    <div class="container viewer-inner">
+      <div class="viewer-header panel">
+        <div class="breadcrumbs" id="viewerBreadcrumbs"></div>
+        <div class="viewer-title" id="viewerTitle"></div>
+        <div class="viewer-meta">
+          <span class="badge difficulty" id="viewerDifficulty"></span>
+          <span class="badge" id="viewerId"></span>
+          <span class="viewer-tags" id="viewerTags"></span>
+          <span class="status badge" id="viewerStatusBadge"></span>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn ghost" id="viewerPrev">Prev</button>
+            <button class="btn ghost" id="viewerNext">Next</button>
+            <button class="btn" id="viewerClose">Close</button>
+          </div>
+        </div>
+        <div class="viewer-actions">
+          <button class="btn primary" id="viewerSetInProgress">Mark In Progress</button>
+          <button class="btn" id="viewerSetDone">Mark Done</button>
+          <button class="btn ghost" id="viewerSetPending">Mark Pending</button>
+        </div>
+      </div>
+      <div class="viewer-grid">
+        <div class="viewer-content">
+          <section>
+            <h3>Problem</h3>
+            <div id="viewerStatement"></div>
+          </section>
+          <section>
+            <h3>Examples</h3>
+            <pre id="viewerExamples"></pre>
+          </section>
+          <section>
+            <h3>Editorial / Notes</h3>
+            <div id="viewerEditorial">Work in progress.</div>
+          </section>
+        </div>
+        <aside class="viewer-aside">
+          <section>
+            <h3>Constraints</h3>
+            <ul id="viewerConstraints"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="viewer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
